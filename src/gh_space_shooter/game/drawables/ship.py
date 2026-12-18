@@ -56,7 +56,7 @@ class Ship(Drawable):
             self.shoot_cooldown -= delta_time
 
     def draw(self, draw: ImageDraw.ImageDraw, context: "RenderContext") -> None:
-         """Draw Frieren's Staff pixel art."""
+        """Draw Frieren's Staff pixel art."""
         x, y = context.get_cell_position(self.x, SHIP_POSITION_Y)
 
         center_x = x + context.cell_size // 2
