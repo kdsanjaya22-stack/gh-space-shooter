@@ -1,3 +1,49 @@
+name: 'GitHub Space Shooter'
+description: 'Transform your GitHub contribution graph into a space shooter game GIF'
+author: 'zane'
+
+branding:
+  icon: 'navigation-2'
+  color: 'black'
+
+inputs:
+  github-token:
+    description: 'GitHub token for fetching contribution data'
+    required: true
+  username:
+    description: 'GitHub username'
+    required: false
+    default: ${{ github.repository_owner }}
+  output-path:
+    description: 'Path where the GIF should be saved'
+    required: false
+    default: 'gh-space-shooter.gif'
+  strategy:
+    description: 'Enemy attack strategy'
+    required: false
+    default: 'random'
+  fps:
+    description: 'Frames per second'
+    required: false
+    default: '40'
+  no-amend:
+    description: 'Disable amending previous commits'
+    required: false
+    default: 'false'
+  no-commit:
+    description: 'Skip committing and pushing'
+    required: false
+    default: 'false'
+  commit-message:
+    description: 'Commit message for the GIF update'
+    required: false
+    default: 'Update space shooter game GIF'
+
+outputs:
+  output-file:
+    description: 'Generated GIF path'
+    value: ${{ steps.generate.outputs.output-file }}
+
 runs:
   using: 'composite'
   steps:
@@ -18,11 +64,11 @@ runs:
       env:
         GH_TOKEN: ${{ inputs.github-token }}
       run: |
-        gh-space-shooter ${{ inputs.username }} \
-          --output ${{ inputs.output-path }} \
-          --strategy ${{ inputs.strategy }} \
-          --fps ${{ inputs.fps }}
-        echo "output-file=${{ inputs.output-path }}" >> $GITHUB_OUTPUT
+        gh-space-shooter "${{ inputs.username }}" \
+          --output "${{ inputs.output-path }}" \
+          --strategy "${{ inputs.strategy }}" \
+          --fps "${{ inputs.fps }}"
+        echo "output-file=${{ inputs.output-path }}" >> "$GITHUB_OUTPUT"
 
     - name: Commit and push
       if: ${{ inputs.no-commit != 'true' }}
