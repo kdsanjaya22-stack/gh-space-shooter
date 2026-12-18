@@ -64,10 +64,15 @@ runs:
       env:
         GH_TOKEN: ${{ inputs.github-token }}
       run: |
+        export PYTHONPATH="$GITHUB_ACTION_PATH/src${PYTHONPATH:+:$PYTHONPATH}"
+
+        python -c "from gh_space_shooter.game.render_context import RenderContext; import gh_space_shooter.game.render_context as rc; print('MODULE:', rc.__file__); print('BULLET COLOR:', RenderContext.darkmode().bullet_color)"
+
         gh-space-shooter "${{ inputs.username }}" \
           --output "${{ inputs.output-path }}" \
           --strategy "${{ inputs.strategy }}" \
           --fps "${{ inputs.fps }}"
+
         echo "output-file=${{ inputs.output-path }}" >> "$GITHUB_OUTPUT"
 
     - name: Commit and push
